@@ -1,0 +1,113 @@
+<html>
+    
+    <style>
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        input, button, select {
+            width: 30%;
+            text-align: center;
+            font-size: xx-large;
+        }
+
+        hr {
+            color: transparent;
+        }
+
+    </style>
+
+    <body>
+
+        <h1>Robot Controls</h1>
+
+        <hr>
+
+        <h3>Action</h3>
+
+        <br>
+
+        <select id="cmd">
+            <option value="click">Click</option>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+            <option value="forwards">Forwards</option>
+            <option value="backwards">Backwards</option>
+        </select>
+
+        <hr>
+
+        <h3>Power</h3>
+
+        <br>
+
+        <input
+            type = "number"
+            id = "power"
+            value = 75
+        ></input>
+
+        <br>
+
+        <h3>Duration (s)</h3>
+
+        <input
+            type = "number"
+            id = "time"
+            value = 1
+        ></input>
+
+        <hr>
+
+        <button onclick=run()>Execute</button>
+
+    </body>
+
+    <script>
+
+        const ranges = {
+            'power': {
+                'min': -128,
+                'max': 127
+            },
+            'time': {
+                'min': 0,
+                'max': 30
+            }
+        }
+
+        const e = {
+            'cmd': document.getElementById('cmd'),
+            'power': document.getElementById('power'),
+            'time': document.getElementById('time')
+        }
+
+        setInterval(() => {
+
+            if (e.power.value < ranges.power.min) {
+                e.power.value = ranges.power.min
+            } else if (e.power.value > ranges.power.max) {
+                e.power.value = ranges.power.max
+            }
+
+            if (e.time.value < ranges.time.min) {
+                e.time.value = ranges.time.min
+            } else if (e.time.value > ranges.time.max) {
+                e.time.value = ranges.time.max
+            }
+
+        }, 100);
+                     
+        async function run(cmd) {
+            await fetch(`run?cmd=${e.cmd.value}&power=${e.power.value}&time=${e.time.value}`)
+        }
+
+    </script>                                   
+
+</html>
